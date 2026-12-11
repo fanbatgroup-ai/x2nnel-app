@@ -1,0 +1,1636 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="X2NNEL Premium Network - سرورهای پرسرعت و نامحدود">
+<title>X2NNEL | Premium Network</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050914;
+ --panel:#0b1425;
+ --panel2:#0e1c32;
+ --blue:#087cff;
+ --cyan:#00e5ff;
+ --white:#f4f8ff;
+ --muted:#8da2c1;
+ --green:#41f2b1;
+ --gold:#ffd66e;
+ --border:rgba(64,148,255,.19);
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,a{
+ font-family:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+a{
+ color:inherit;
+ text-decoration:none;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-5;
+ background:
+ radial-gradient(ellipse at 15% 15%,#103a6c 0,transparent 35%),
+ radial-gradient(ellipse at 95% 55%,#062c4a 0,transparent 38%),
+ radial-gradient(ellipse at 50% 100%,#101d45 0,transparent 40%),
+ #050914;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-4;
+ pointer-events:none;
+ opacity:.16;
+ background-image:
+ radial-gradient(#54baff 1px,transparent 1px);
+ background-size:35px 35px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-3;
+ pointer-events:none;
+ opacity:.6;
+}
+
+/* APP */
+
+.app{
+ width:100%;
+ max-width:490px;
+ margin:auto;
+ min-height:100vh;
+ padding:0 17px 115px;
+ position:relative;
+}
+
+/* HEADER */
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:19px 0 17px;
+ position:relative;
+ z-index:5;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.logo{
+ width:48px;
+ height:48px;
+ position:relative;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#173f73,#071326);
+ border:1px solid #238dff;
+ box-shadow:0 0 25px #087cff35,inset 0 0 15px #168aff25;
+ overflow:hidden;
+}
+
+.logo:before{
+ content:"";
+ position:absolute;
+ width:100%;
+ height:200%;
+ background:linear-gradient(90deg,transparent,#ffffff35,transparent);
+ transform:rotate(35deg);
+ animation:shine 4s infinite;
+}
+
+.logo span{
+ font-size:29px;
+ font-weight:900;
+ font-style:italic;
+ color:#39d9ff;
+ text-shadow:0 0 15px #008dff;
+}
+
+@keyframes shine{
+ 0%{left:-150%;top:-50%}
+ 60%,100%{left:150%;top:50%}
+}
+
+.brand-title{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1.5px;
+}
+
+.brand-title span{
+ color:var(--cyan);
+}
+
+.brand-sub{
+ font-size:8px;
+ letter-spacing:2px;
+ color:#6f94bb;
+}
+
+.live{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:10px;
+ color:var(--green);
+ border:1px solid #236a58;
+ background:#0a2b28;
+ border-radius:30px;
+ padding:8px 11px;
+}
+
+.live-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#43f5b0;
+ box-shadow:0 0 12px #43f5b0;
+ animation:blink 1.4s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:.3}
+}
+
+/* HERO */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ border:1px solid rgba(66,155,255,.26);
+ border-radius:27px;
+ background:
+ linear-gradient(145deg,#11294bde,#081323f5 75%);
+ min-height:430px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:24px 18px 26px;
+ box-shadow:0 20px 70px #0006;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:270px;
+ height:270px;
+ border-radius:50%;
+ background:#007bff;
+ filter:blur(100px);
+ opacity:.17;
+ top:15px;
+ left:50%;
+ transform:translateX(-50%);
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(110deg,transparent 30%,#ffffff06 50%,transparent 70%);
+ background-size:200% 100%;
+ animation:heroShine 7s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes heroShine{
+ to{background-position:-200% 0}
+}
+
+/* NETWORK ORB */
+
+.orb-wrap{
+ width:215px;
+ height:205px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:13px;
+}
+
+.orb{
+ width:150px;
+ height:150px;
+ border-radius:50%;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+ radial-gradient(circle at 35% 25%,#398aff 0%,#124c94 28%,#07162e 70%);
+ border:1px solid #42b9ff;
+ box-shadow:
+ 0 0 35px #008dff65,
+ inset -15px -15px 35px #0008,
+ inset 10px 10px 35px #8bdfff33;
+ animation:orbFloat 5s ease-in-out infinite;
+}
+
+.orb:before{
+ content:"";
+ position:absolute;
+ inset:-8px;
+ border-radius:50%;
+ border:1px solid #27bfff88;
+ box-shadow:0 0 25px #087cff55;
+}
+
+.orb:after{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border-radius:50%;
+ border:1px dashed #7edcff77;
+ animation:spin 20s linear infinite;
+}
+
+.orb-x{
+ font-size:78px;
+ font-weight:900;
+ font-style:italic;
+ color:#f1fbff;
+ text-shadow:
+ 0 0 10px #fff,
+ 0 0 30px #00aaff,
+ 0 0 60px #008aff;
+ z-index:2;
+}
+
+@keyframes orbFloat{
+ 50%{transform:translateY(-9px)}
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.orbit{
+ position:absolute;
+ width:205px;
+ height:85px;
+ border:1px solid #29aaff66;
+ border-radius:50%;
+ transform:rotate(-25deg);
+ animation:orbit 9s linear infinite;
+}
+
+.orbit.two{
+ width:200px;
+ height:110px;
+ transform:rotate(55deg);
+ animation-duration:13s;
+ border-color:#00e5ff44;
+}
+
+@keyframes orbit{
+ to{transform:rotate(335deg)}
+}
+
+.orb-dot{
+ position:absolute;
+ width:8px;
+ height:8px;
+ background:#00e5ff;
+ border-radius:50%;
+ box-shadow:0 0 16px #00e5ff;
+ top:35px;
+ right:20px;
+}
+
+.hero-kicker{
+ color:#6fcaff;
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:700;
+}
+
+.hero h1{
+ font-size:27px;
+ font-weight:900;
+ line-height:1.8;
+ margin-top:5px;
+}
+
+.hero h1 span{
+ background:linear-gradient(90deg,#fff,#00e5ff,#208cff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero-desc{
+ font-size:11px;
+ line-height:2.2;
+ color:#a4b8d2;
+ max-width:320px;
+ margin-top:8px;
+}
+
+.hero-buttons{
+ width:100%;
+ margin-top:23px;
+ position:relative;
+ z-index:2;
+}
+
+.primary{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ width:100%;
+ padding:16px;
+ border-radius:15px;
+ border:1px solid #65dfff;
+ background:linear-gradient(100deg,#0877ff,#00bde9);
+ color:white;
+ font-size:13px;
+ font-weight:900;
+ box-shadow:0 8px 30px #008dff4d;
+ transition:.2s;
+}
+
+.primary:active{
+ transform:scale(.97);
+}
+
+.primary .arrow{
+ font-size:18px;
+}
+
+.hero-note{
+ font-size:9px;
+ color:#83a2c6;
+ margin-top:11px;
+}
+
+/* TRUST */
+
+.trust-row{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-top:13px;
+}
+
+.trust{
+ padding:13px 5px;
+ text-align:center;
+ border:1px solid var(--border);
+ background:#0b1729d9;
+ border-radius:14px;
+}
+
+.trust-icon{
+ font-size:20px;
+}
+
+.trust b{
+ display:block;
+ font-size:9px;
+ margin-top:6px;
+}
+
+.trust small{
+ font-size:8px;
+ color:var(--muted);
+}
+
+/* TITLES */
+
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:30px 2px 14px;
+}
+
+.section-head h2{
+ font-size:15px;
+ font-weight:900;
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.section-head h2:before{
+ content:"";
+ height:20px;
+ width:4px;
+ background:var(--cyan);
+ border-radius:5px;
+ box-shadow:0 0 12px var(--cyan);
+}
+
+.section-head span{
+ font-size:9px;
+ color:#6487ad;
+}
+
+/* TRUST INTRO */
+
+.trust-box{
+ position:relative;
+ border-radius:20px;
+ padding:20px 17px;
+ overflow:hidden;
+ border:1px solid #24517d;
+ background:linear-gradient(140deg,#102744,#0a1424);
+}
+
+.trust-box:after{
+ content:"✦";
+ position:absolute;
+ left:17px;
+ top:12px;
+ font-size:38px;
+ color:#168aff;
+ opacity:.16;
+}
+
+.trust-box h3{
+ font-size:15px;
+ font-weight:900;
+}
+
+.trust-box h3 span{
+ color:var(--cyan);
+}
+
+.trust-box p{
+ margin-top:11px;
+ font-size:11px;
+ line-height:2.5;
+ color:#adbed3;
+}
+
+.trust-box strong{
+ color:#fff;
+}
+
+/* PRODUCTS */
+
+.products{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:13px;
+}
+
+.product{
+ position:relative;
+ padding:19px;
+ border:1px solid #24517a;
+ border-radius:21px;
+ background:linear-gradient(145deg,#112a48,#091426);
+ overflow:hidden;
+ transition:.3s;
+ cursor:pointer;
+}
+
+.product:active{
+ transform:scale(.98);
+}
+
+.product:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ background:#007dff;
+ filter:blur(90px);
+ opacity:.14;
+ top:-100px;
+ left:-80px;
+}
+
+.product:after{
+ content:"";
+ position:absolute;
+ width:80px;
+ height:250%;
+ top:-70%;
+ right:-110px;
+ transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,#ffffff08,transparent);
+ animation:cardShine 7s infinite;
+}
+
+@keyframes cardShine{
+ 0%,30%{right:-110px}
+ 70%,100%{right:120%}
+}
+
+.product-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:relative;
+ z-index:1;
+}
+
+.product-symbol{
+ width:59px;
+ height:59px;
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ background:linear-gradient(145deg,#123f74,#0b1c34);
+ border:1px solid #278fff;
+ box-shadow:0 0 25px #087cff33;
+}
+
+.product-label{
+ border-radius:30px;
+ padding:7px 11px;
+ color:#70dfff;
+ border:1px solid #1677b5;
+ background:#103149;
+ font-size:9px;
+ letter-spacing:.5px;
+}
+
+.product h3{
+ position:relative;
+ z-index:1;
+ font-size:18px;
+ margin-top:15px;
+ font-weight:900;
+}
+
+.product p{
+ position:relative;
+ z-index:1;
+ color:#a9bad0;
+ font-size:11px;
+ line-height:2.4;
+ margin-top:7px;
+}
+
+.product-bottom{
+ position:relative;
+ z-index:1;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-top:17px;
+ padding-top:14px;
+ border-top:1px solid #ffffff13;
+}
+
+.product-bottom span{
+ color:#65cfff;
+ font-size:10px;
+ font-weight:700;
+}
+
+.product-bottom b{
+ width:35px;
+ height:35px;
+ border-radius:11px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#087cff;
+ font-size:18px;
+ box-shadow:0 0 15px #087cff55;
+}
+
+.unlimited{
+ border-color:#566b34;
+ background:linear-gradient(145deg,#1b2b26,#101827);
+}
+
+.unlimited .product-symbol{
+ background:linear-gradient(145deg,#3b5224,#18271c);
+ border-color:#8fbf43;
+ box-shadow:0 0 20px #9ac53b22;
+}
+
+.unlimited .product-label{
+ color:#d5f78c;
+ background:#26381d;
+ border-color:#667e35;
+}
+
+.unlimited .product-bottom span{
+ color:#c7eb79;
+}
+
+.unlimited .product-bottom b{
+ background:#718e2c;
+ box-shadow:0 0 15px #8bbd3855;
+}
+
+/* CLIENTS */
+
+.clients{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ margin-top:15px;
+}
+
+.client{
+ border:1px solid var(--border);
+ background:#0b1729;
+ color:#b9d6f1;
+ border-radius:10px;
+ padding:9px 13px;
+ font-size:10px;
+ font-weight:700;
+}
+
+/* SUPPORT */
+
+.support{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ margin-top:27px;
+ padding:23px 15px;
+ border:1px solid #176a8e;
+ border-radius:21px;
+ background:linear-gradient(140deg,#102d45,#0a1828);
+}
+
+.support:before{
+ content:"";
+ position:absolute;
+ width:160px;
+ height:160px;
+ border-radius:50%;
+ background:#00d9ff;
+ filter:blur(90px);
+ opacity:.14;
+ left:50%;
+ top:-80px;
+}
+
+.support-icon{
+ font-size:32px;
+ position:relative;
+}
+
+.support h3{
+ font-size:15px;
+ margin-top:9px;
+}
+
+.support p{
+ font-size:10px;
+ color:#9cb4cd;
+ margin-top:6px;
+ line-height:2;
+}
+
+.support a{
+ display:inline-flex;
+ margin-top:15px;
+ padding:11px 22px;
+ border-radius:12px;
+ border:1px solid #2d9dff;
+ background:#123e65;
+ color:#9cddff;
+ font-size:11px;
+ font-weight:800;
+}
+
+/* FOOTER */
+
+.footer{
+ text-align:center;
+ padding:25px 0 0;
+ color:#59728e;
+ font-size:9px;
+ line-height:2.5;
+}
+
+.footer strong{
+ color:#63cfff;
+ letter-spacing:2px;
+}
+
+/* DETAILS */
+
+.page{
+ display:none;
+ animation:pageEnter .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.page.active{
+ display:block;
+}
+
+@keyframes pageEnter{
+ from{
+  opacity:0;
+  transform:translateY(25px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.back{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#0d1b2e;
+ border:1px solid var(--border);
+ color:#9ddaff;
+ padding:13px 15px;
+ border-radius:14px;
+ font-size:11px;
+ margin-bottom:17px;
+}
+
+.back span{
+ font-size:17px;
+}
+
+.detail-banner{
+ position:relative;
+ text-align:center;
+ overflow:hidden;
+ padding:28px 17px 25px;
+ border-radius:25px;
+ border:1px solid #2678b4;
+ background:
+ radial-gradient(circle at 50% 15%,#15538b88,transparent 65%),
+ linear-gradient(145deg,#102847,#071323);
+}
+
+.detail-banner:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:radial-gradient(#53baff 1px,transparent 1px);
+ background-size:25px 25px;
+ opacity:.18;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+.detail-visual{
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ margin:0 auto 15px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:58px;
+ background:radial-gradient(circle,#1e76c4,#091a32 70%);
+ border:1px solid #43b9ff;
+ box-shadow:0 0 40px #008bff55,inset 0 0 25px #00aaff44;
+ animation:orbFloat 4s infinite;
+}
+
+.detail-visual:before{
+ content:"";
+ position:absolute;
+ inset:-9px;
+ border:1px dashed #2cbcff88;
+ border-radius:50%;
+ animation:spin 18s linear infinite;
+}
+
+.detail-banner h1{
+ font-size:24px;
+ font-weight:900;
+ position:relative;
+}
+
+.detail-banner h1 span{
+ color:var(--cyan);
+}
+
+.detail-banner p{
+ position:relative;
+ color:#b2c5dc;
+ font-size:11px;
+ line-height:2.5;
+ margin-top:13px;
+}
+
+.detail-card{
+ position:relative;
+ margin-top:14px;
+ padding:19px;
+ border-radius:19px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#101e32,#0a1423);
+ overflow:hidden;
+}
+
+.detail-card h3{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ color:#68d8ff;
+ font-size:13px;
+ font-weight:900;
+ margin-bottom:10px;
+}
+
+.detail-card p{
+ color:#b3c2d5;
+ font-size:11px;
+ line-height:2.7;
+}
+
+.detail-card strong{
+ color:white;
+}
+
+.detail-card.warning{
+ border-color:#78642f;
+ background:linear-gradient(145deg,#302719,#171b21);
+}
+
+.detail-card.warning h3{
+ color:var(--gold);
+}
+
+.benefits{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:13px;
+}
+
+.benefit{
+ background:#10213a;
+ border:1px solid #1a4d75;
+ padding:13px 7px;
+ border-radius:13px;
+ text-align:center;
+ font-size:10px;
+ color:#c6d9ec;
+}
+
+.benefit span{
+ display:block;
+ font-size:21px;
+ margin-bottom:7px;
+}
+
+.order{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ width:100%;
+ margin-top:17px;
+ padding:17px;
+ border-radius:15px;
+ background:linear-gradient(100deg,#0875ff,#00c9ec);
+ border:1px solid #57dcff;
+ color:white;
+ font-size:13px;
+ font-weight:900;
+ box-shadow:0 8px 30px #008dff44;
+ transition:.2s;
+}
+
+.order:active{
+ transform:scale(.97);
+}
+
+.order.green{
+ background:linear-gradient(100deg,#577e20,#91ad36);
+ border-color:#b4d86c;
+ box-shadow:0 8px 30px #91ad3633;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:20;
+ max-width:490px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ padding:11px 8px calc(11px + env(safe-area-inset-bottom));
+ background:rgba(5,13,27,.93);
+ backdrop-filter:blur(20px);
+ border-top:1px solid #1d3858;
+ box-shadow:0 -10px 40px #0005;
+}
+
+.nav{
+ background:none;
+ border:0;
+ color:#6e829d;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ font-size:9px;
+ transition:.2s;
+}
+
+.nav-icon{
+ font-size:20px;
+ height:25px;
+}
+
+.nav.active{
+ color:#53d9ff;
+}
+
+.nav.active .nav-icon{
+ filter:drop-shadow(0 0 8px #00bfff);
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ z-index:50;
+ bottom:100px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ background:#132b44;
+ border:1px solid #2689c8;
+ border-radius:12px;
+ padding:12px 18px;
+ font-size:11px;
+ white-space:nowrap;
+ transition:.3s;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+/* DESKTOP */
+
+@media(min-width:700px){
+ body{
+  background-color:#050914;
+ }
+ .app{
+  padding-top:10px;
+ }
+ .hero{
+  min-height:460px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="app">
+
+<header class="header">
+ <div class="brand">
+  <div class="logo"><span>X</span></div>
+  <div>
+   <div class="brand-title">X2<span>NNEL</span></div>
+   <div class="brand-sub">PREMIUM NETWORK</div>
+  </div>
+ </div>
+
+ <div class="live">
+  <span class="live-dot"></span>
+  X2NNEL ONLINE
+ </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<main class="page active" id="home">
+
+<section class="hero">
+
+ <div class="orb-wrap">
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+  <div class="orb">
+   <span class="orb-x">X</span>
+   <span class="orb-dot"></span>
+  </div>
+ </div>
+
+ <div class="hero-kicker">WELCOME TO THE NEXT LEVEL</div>
+
+ <h1>
+  دنیای بدون محدودیت
+  <br>
+  با <span>X2NNEL</span>
+ </h1>
+
+ <p class="hero-desc">
+  ارائه‌دهنده کانفیگ‌ها و سرورهای قدرتمند VPN
+  با تمرکز بر کیفیت، سرعت و اعتماد.
+ </p>
+
+ <div class="hero-buttons">
+  <a class="primary" href="https://t.me/X2nnelbot?start=start" onclick="return goBot(event)">
+   <span>🎁</span>
+   دریافت کانفیگ تست رایگان
+   <span class="arrow">←</span>
+  </a>
+  <div class="hero-note">
+   ابتدا تست کن، سپس با اطمینان انتخاب کن.
+  </div>
+ </div>
+
+</section>
+
+<div class="trust-row">
+
+ <div class="trust">
+  <div class="trust-icon">⚡</div>
+  <b>سرعت بالا</b>
+  <small>سرویس پرسرعت</small>
+ </div>
+
+ <div class="trust">
+  <div class="trust-icon">🛡️</div>
+  <b>ضمانت وجه</b>
+  <small>طبق شرایط سرویس</small>
+ </div>
+
+ <div class="trust">
+  <div class="trust-icon">🎧</div>
+  <b>پشتیبانی</b>
+  <small>۷ روز هفته</small>
+ </div>
+
+</div>
+
+<div class="section-head">
+ <h2>اعتماد، قبل از خرید</h2>
+ <span>THE X2NNEL EXPERIENCE</span>
+</div>
+
+<section class="trust-box">
+ <h3>بحث پول نیست، بحث <span>اعتماده!</span> 💙</h3>
+
+ <p>
+ ما در X2NNEL برای جلب اعتماد شما عزیزان،
+ کانفیگ‌های تست رایگان در اختیارتون قرار دادیم.
+ <br><br>
+ اول کیفیت سرویس رو شخصاً تجربه کنید و
+ اگر راضی بودید، خریدتون رو انجام بدید.
+ <br><br>
+ <strong>کیفیت باید ثابت بشه، نه فقط وعده داده بشه.</strong>
+ </p>
+</section>
+
+<div class="section-head">
+ <h2>سرویس‌های اختصاصی ما</h2>
+ <span>CHOOSE YOUR PLAN</span>
+</div>
+
+<div class="products">
+
+ <article class="product" onclick="showPage('fast')">
+
+  <div class="product-top">
+   <div class="product-symbol">🔥</div>
+   <span class="product-label">PREMIUM SPEED</span>
+  </div>
+
+  <h3>سرورهای پرسرعت</h3>
+
+  <p>
+   برای کسانی که سرعت و کیفیت بالا اولویت اولشونه.
+   مناسب تلگرام، اینستاگرام، یوتیوب، گیم،
+   استریم و استفاده روزمره.
+  </p>
+
+  <div class="product-bottom">
+   <span>مشاهده جزئیات سرویس</span>
+   <b>←</b>
+  </div>
+
+ </article>
+
+ <article class="product unlimited" onclick="showPage('unlimited')">
+
+  <div class="product-top">
+   <div class="product-symbol">♾️</div>
+   <span class="product-label">ECONOMY UNLIMITED</span>
+  </div>
+
+  <h3>سرورهای نامحدود اقتصادی</h3>
+
+  <p>
+   انتخاب اقتصادی برای مصرف ماهیانه بالا.
+   مناسب افرادی که بیش از ۱۰۰ گیگابایت
+   مصرف دارند.
+  </p>
+
+  <div class="product-bottom">
+   <span>مشاهده جزئیات سرویس</span>
+   <b>←</b>
+  </div>
+
+ </article>
+
+</div>
+
+<div class="section-head">
+ <h2>سازگار با کلاینت‌های محبوب</h2>
+ <span>COMPATIBILITY</span>
+</div>
+
+<div class="clients">
+ <div class="client">V2RAY</div>
+ <div class="client">V2BOX</div>
+ <div class="client">HAPP</div>
+ <div class="client">NPV</div>
+ <div class="client">MORE...</div>
+</div>
+
+<section class="support">
+ <div class="support-icon">🎧</div>
+ <h3>همیشه کنار شما هستیم</h3>
+ <p>
+ پشتیبانی ۲۴ ساعته و ۷ روز هفته
+ <br>
+ برای راهنمایی و پاسخ‌گویی به شما عزیزان
+ </p>
+
+ <a href="https://t.me/X2nnelbot?start=start" onclick="return goBot(event)">
+  ارتباط با تیم X2NNEL ←
+ </a>
+</section>
+
+<div class="footer">
+ <strong>X2NNEL PREMIUM NETWORK</strong>
+ <br>
+ با ایکس تونل از هرچی کانال و ربات کانفیگ و VPN داری لفت میدی! 🚀
+ <br>
+ © X2NNEL
+</div>
+
+</main>
+
+<!-- FAST PAGE -->
+
+<section class="page" id="fast">
+
+ <button class="back" onclick="showPage('home')">
+  <span>←</span>
+  بازگشت به صفحه اصلی
+ </button>
+
+ <div class="detail-banner">
+
+  <div class="detail-visual">🔥</div>
+
+  <div class="hero-kicker">ULTIMATE PERFORMANCE</div>
+
+  <h1>سرورهای <span>پرسرعت</span></h1>
+
+  <p>
+   قدرت، سرعت و کیفیت در یک تجربه متفاوت.
+   <br><br>
+   سرورهای پرسرعت تیم X2NNEL مناسب برای:
+   <br>
+   تلگرام، اینستاگرام، یوتیوب، گیم،
+   استریم و...
+   <br><br>
+   مناسب کسانی که سرعت و کیفیت بالا
+   اولویت اصلیشونه. 👑
+  </p>
+
+ </div>
+
+ <div class="benefits">
+
+  <div class="benefit">
+   <span>🚀</span>
+   تجربه سرعت بالا
+  </div>
+
+  <div class="benefit">
+   <span>🎮</span>
+   مناسب گیم و استریم
+  </div>
+
+  <div class="benefit">
+   <span>📱</span>
+   شبکه‌های اجتماعی
+  </div>
+
+  <div class="benefit">
+   <span>🌐</span>
+   استفاده روزمره
+  </div>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>🇮🇷 اتصال در شرایط محدودیت اینترنت</h3>
+
+  <p>
+   سرورهای پرسرعت ایکس تونل با هدف حفظ اتصال
+   پایدار طراحی شده‌اند و حتی در زمان ملی شدن
+   اینترنت نیز متصل می‌مانند.
+   <br><br>
+   هدف ما ارائه تجربه‌ای قابل اتکا در شرایط مختلف شبکه است.
+  </p>
+
+ </div>
+
+ <div class="detail-card warning">
+
+  <h3>🛡️ ضمانت مگابایت به مگابایت بازگشت وجه</h3>
+
+  <p>
+   توجه داشته باشید که سرورهای پرسرعت ما دارای
+   ضمانت بازگشت وجه مگابایت به مگابایت هستند.
+   <br><br>
+   <strong>با خیال راحت تست کن و انتخاب کن! 💪</strong>
+  </p>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>👑 این سرویس مناسب شماست اگر:</h3>
+
+  <p>
+   ✓ سرعت و کیفیت براتون اولویته.
+   <br>
+   ✓ استفاده زیادی از شبکه‌های اجتماعی دارید.
+   <br>
+   ✓ گیم و استریم انجام می‌دید.
+   <br>
+   ✓ به دنبال تجربه اتصال سریع هستید.
+  </p>
+
+ </div>
+
+ <a class="order" href="https://t.me/X2nnelbot?start=start" onclick="return goBot(event)">
+  🔥 سفارش سرور پرسرعت
+  <span>←</span>
+ </a>
+
+ <div class="footer">
+  X2NNEL PREMIUM SPEED
+  <br>
+  SPEED IS OUR PRIORITY
+ </div>
+
+</section>
+
+<!-- UNLIMITED PAGE -->
+
+<section class="page" id="unlimited">
+
+ <button class="back" onclick="showPage('home')">
+  <span>←</span>
+  بازگشت به صفحه اصلی
+ </button>
+
+ <div class="detail-banner" style="border-color:#758d3d">
+
+  <div class="detail-visual" style="border-color:#a5d15c;background:radial-gradient(circle,#546e30,#111d20)">
+   ♾️
+  </div>
+
+  <div class="hero-kicker" style="color:#d1ee85">
+   SMART ECONOMY PLAN
+  </div>
+
+  <h1>سرورهای <span style="color:#c8ed77">نامحدود</span></h1>
+
+  <p>
+   مصرف بالا، انتخاب اقتصادی‌تر.
+   <br><br>
+   طراحی‌شده برای افرادی که مصرف ماهیانه
+   اینترنتشون بالاست و مدیریت هزینه براشون اهمیت داره.
+  </p>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>♾️ مناسب مصرف بالای ۱۰۰ گیگابایت</h3>
+
+  <p>
+   این مدل کانفیگ‌ها و سرورها مناسب افرادی است
+   که مصرف ماهیانه‌شون خیلی بالاست
+   (بیشتر از ۱۰۰ گیگابایت)
+   و به مسئله اقتصادی توجه بیشتری دارند.
+  </p>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>⁉️ آیا این به معنای بی‌کیفیت بودن است؟</h3>
+
+  <p>
+   خیر!
+   <br><br>
+   این سرورها سرعت دارند؛ ولی در مقایسه با
+   سرورهای پرسرعت، قطعاً از سرعت کمتر و
+   پینگ بالاتری برخوردارند.
+   <br><br>
+   تفاوت این دو سرویس در اولویت سرعت،
+   مصرف و هزینه است.
+  </p>
+
+ </div>
+
+ <div class="detail-card warning">
+
+  <h3>⚠️ پیشنهاد هوشمندانه X2NNEL</h3>
+
+  <p>
+   پیشنهاد می‌شود افرادی که مصرف بالایی دارند،
+   یک سرور نامحدود در کنار یک سرور پرسرعت 🔥
+   تهیه کنند.
+   <br><br>
+   به این ترتیب می‌توانید برای مصرف بالا از
+   سرور نامحدود و برای کارهایی که سرعت بیشتر
+   اهمیت دارد از سرور پرسرعت استفاده کنید.
+  </p>
+
+ </div>
+
+ <div class="detail-card">
+
+  <h3>💎 انتخاب مناسب شما اگر:</h3>
+
+  <p>
+   ✓ مصرف ماهیانه بالای ۱۰۰ گیگابایت دارید.
+   <br>
+   ✓ مدیریت هزینه براتون مهمه.
+   <br>
+   ✓ استفاده طولانی‌مدت دارید.
+   <br>
+   ✓ به دنبال یک انتخاب اقتصادی هستید.
+  </p>
+
+ </div>
+
+ <a class="order green" href="https://t.me/X2nnelbot?start=start" onclick="return goBot(event)">
+  ♾️ سفارش سرور نامحدود
+  <span>←</span>
+ </a>
+
+ <div class="footer">
+  X2NNEL ECONOMY NETWORK
+  <br>
+  SMART CHOICE. BETTER EXPERIENCE.
+ </div>
+
+</section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <button class="nav active" id="nav-home" onclick="showPage('home')">
+  <span class="nav-icon">⌂</span>
+  خانه
+ </button>
+
+ <button class="nav" id="nav-fast" onclick="showPage('fast')">
+  <span class="nav-icon">🔥</span>
+  پرسرعت
+ </button>
+
+ <button class="nav" id="nav-unlimited" onclick="showPage('unlimited')">
+  <span class="nav-icon">♾️</span>
+  نامحدود
+ </button>
+
+ <button class="nav" onclick="goBot()">
+  <span class="nav-icon">🎧</span>
+  پشتیبانی
+ </button>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* TELEGRAM */
+
+const tg=window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+
+ try{
+  tg.setHeaderColor('#050914');
+  tg.setBackgroundColor('#050914');
+  tg.enableClosingConfirmation();
+ }catch(e){}
+}
+
+/* PAGE NAVIGATION */
+
+function showPage(name){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ const page=document.getElementById(name);
+
+ if(page){
+  page.classList.add('active');
+ }
+
+ document.querySelectorAll('.nav').forEach(n=>{
+  n.classList.remove('active');
+ });
+
+ const nav=document.getElementById('nav-'+name);
+
+ if(nav){
+  nav.classList.add('active');
+ }
+
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+
+ if(tg){
+  tg.HapticFeedback?.impactOccurred('light');
+ }
+
+}
+
+/* BOT LINK */
+
+function goBot(event){
+
+ if(event){
+  event.preventDefault();
+ }
+
+ const url='https://t.me/X2nnelbot?start=start';
+
+ if(tg && tg.openTelegramLink){
+  tg.openTelegramLink(url);
+ }else{
+  window.location.href=url;
+ }
+
+ return false;
+
+}
+
+/* PARTICLES */
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+let particles=[];
+let W,H;
+
+function resize(){
+
+ W=canvas.width=window.innerWidth;
+ H=canvas.height=window.innerHeight;
+
+ particles=[];
+
+ const count=Math.min(65,Math.floor(W/6));
+
+ for(let i=0;i<count;i++){
+
+  particles.push({
+   x:Math.random()*W,
+   y:Math.random()*H,
+   r:Math.random()*1.7+.3,
+   s:Math.random()*.35+.12,
+   a:Math.random()*.6+.15
+  });
+
+ }
+
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,W,H);
+
+ particles.forEach(p=>{
+
+  p.y-=p.s;
+
+  if(p.y<0){
+   p.y=H;
+   p.x=Math.random()*W;
+  }
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(54,181,255,${p.a})`;
+  ctx.shadowBlur=10;
+  ctx.shadowColor='#087cff';
+  ctx.fill();
+
+ });
+
+ requestAnimationFrame(animate);
+
+}
+
+window.addEventListener('resize',resize);
+
+resize();
+animate();
+
+/* BACK BUTTON */
+
+window.addEventListener('popstate',()=>{
+
+ showPage('home');
+
+});
+
+/* INITIALIZATION */
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+ if(tg){
+  tg.MainButton.hide();
+ }
+
+});
+
+</script>
+
+</body>
+</html>
